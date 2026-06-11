@@ -2,7 +2,7 @@ Package: reflowR
 Title: Themed Extensions for Workflowr Research Workflows
 Version: 0.1.0
 Authors@R:
-    person("Raban", "Heller", email = "raban.heller@uni-ulm.de",
+    person("R.", "Heller", email = "raban.heller@uni-ulm.de",
            role = c("aut", "cre"))
 Description: Extends the workflowr package with themed color schemes, structured
     analysis pipeline templates, and utility scripts for reproducible research.
