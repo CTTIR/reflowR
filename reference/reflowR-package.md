@@ -13,13 +13,18 @@ standard workflowr commands.
 
 Useful links:
 
-- <https://github.com/r-heller/reflowR>
+- <https://github.com/cttir/reflowR>
 
-- <https://r-heller.github.io/reflowR/>
+- <https://cttir.github.io/reflowR/>
 
-- Report bugs at <https://github.com/r-heller/reflowR/issues>
+- Report bugs at <https://github.com/cttir/reflowR/issues>
 
 ## Author
 
-**Maintainer**: Raban Heller <raban.heller@uni-ulm.de>
+**Maintainer**: R. Heller <raban.heller@uni-ulm.de>
 ()
+
+Authors:
+
+- R. Heller <raban.heller@uni-ulm.de>
+ 
