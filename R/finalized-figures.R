@@ -11,16 +11,18 @@
 
 #' Declare a Finalized-Value Figure Recipe
 #'
-#' Supports tile heatmaps, effect points and supplied numeric points. Values,
+#' Supports tile heatmaps, effect points, numeric points and numeric tiles. Values,
 #' categorical orders and scales are supplied by the caller. No observations are
 #' filtered, aggregated, fitted, jittered or interpreted as independent units.
-#' @param type `tile_heatmap`, `effect_points` or `numeric_points`.
+#' @param type `tile_heatmap`, `effect_points`, `numeric_points` or `numeric_tiles`.
 #' @param mapping Named character vector of data column names. Heatmaps require
 #'   `x`, `y`, `value`; effects and numeric points require `x`, `y`, `colour`.
+#'   Numeric tiles require `x`, `y`, `fill`.
 #' @param row_key Nonempty character vector of complete unique-key columns.
 #' @param levels Named list of explicit unique character levels: x/y for heatmaps,
 #'   y/colour for effects, colour for numeric points, plus facet_rows/facet_columns
-#'   for requested facets. Nonempty data require exact coverage of observed levels.
+#'   for requested facets. Nonempty data require exact coverage of observed levels,
+#'   except numeric tiles: levels$fill may include unused palette categories.
 #' @param facets Named list with optional rows/columns column names. Heatmap and
 #'   effect facets use free y scales and space. Numeric-point facets use fixed
 #'   scales and space in both directions. Facets do not aggregate values.
@@ -50,8 +52,9 @@
 #'   values within limits), and an equally long character labels vector. Both
 #'   axes are required. Coordinates outside the declared limits are refused.
 #'   See scatter for its explicitly selected automatic-break mode.
-#' @param colour_values Numeric points only: complete named colour vector whose
-#'   unique names exactly match levels$colour. Colour order follows those levels.
+#' @param colour_values Numeric points or tiles: complete named colour vector whose
+#'   unique names exactly match levels$colour (points) or levels$fill (tiles).
+#'   Colour order follows those levels.
 #' @param annotation Numeric points only: NULL or a named list with column,
 #'   nudge_x, nudge_y, size_pt, check_overlap and show_legend. Nudges must be finite;
 #'   size_pt must be finite and at least 7; both policies must be logical scalars.
@@ -71,6 +74,23 @@
 #'   mode permits paired NULL breaks/labels for automatic ticks. The x limits
 #'   also set the visible coordinate range; y trains separately per panel with
 #'   ordinary scale expansion and no common y viewing limit. No values change.
+#' @param tile Numeric tiles only: list with positive finite width and height,
+#'   and legend equal to "observed" or "declared". Optional legend_text_size_pt
+#'   is NULL or a positive finite scalar overriding only legend text. Omitted or
+#'   NULL values preserve the default tile recipe.
+#'   Optional axis_text_x_inherit_blank is NULL or a plain logical scalar.
+#'   TRUE preserves blank-element inheritance for the numeric x-axis text;
+#'   omitted, NULL or FALSE retain the previous plotting default. NULL and
+#'   omitted values preserve recipe bytes. No other figure type is affected.
+#'   This type requires mapping
+#'   x/y/fill, levels$fill and the complete named colour_values palette. Coordinates
+#'   remain numeric, tiles have no borders and aspect ratio is one. Axes train
+#'   automatically on tile extents with ordinary expansion. Observed legends
+#'   include only categories present, in declared level order; declared legends
+#'   include unused levels without adding tiles. Singleton input is supported;
+#'   empty input is refused. Facets, numeric_axes, annotation, scatter, reference,
+#'   midpoint and display_labels are unsupported. Status must be available.
+#'   Labels accept title/subtitle/x/y/fill/caption. No categories are inferred.
 #' @details Numeric-only options must remain NULL for existing types.
 #'   Their default omission preserves existing recipe structure and behavior.
 #'   Numeric coordinates are supplied directly: no aggregation, filtering, jitter,
@@ -82,7 +102,13 @@ reflow_figure_recipe <- function(type, mapping, row_key, levels,
     facets = list(), labels = list(), midpoint = NULL, reference = NULL,
     style = list(), status = "available", provenance = character(),
     display_labels = list(), numeric_axes = NULL, colour_values = NULL,
-    annotation = NULL, scatter = NULL) {
+    annotation = NULL, scatter = NULL, tile = NULL) {
+  if (identical(type, "numeric_tiles")) {
+    return(.rf_tiles_recipe(mapping, row_key, levels, facets, labels, midpoint,
+      reference, style, status, provenance, display_labels, numeric_axes,
+      colour_values, annotation, scatter, tile))
+  }
+  .rf_figure_assert(is.null(tile), "Tile options require numeric_tiles")
   if (identical(type, "numeric_points") && !is.null(scatter)) {
     return(.rf_wrap_recipe(mapping, row_key, levels, facets, labels, midpoint,
       reference, style, status, provenance, display_labels, numeric_axes,
@@ -217,6 +243,9 @@ reflow_figure_plot <- function(data, recipe, annotation_data = NULL) {
   }
   .rf_figure_assert(is.null(annotation_data),
     "Separate annotation data require wrapped numeric points")
+  if (is.list(recipe) && identical(recipe$type, "numeric_tiles")) {
+    return(.rf_tiles_plot(data, recipe))
+  }
   if (is.list(recipe) && identical(recipe$type, "numeric_points")) {
     return(.rf_numeric_plot(data, recipe))
   }
