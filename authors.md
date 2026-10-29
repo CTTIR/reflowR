@@ -2,22 +2,21 @@
 
 ## Authors
 
-- **Raban Heller**. Author, maintainer.
+- **R. Heller**. Author, maintainer, copyright holder.
   
 
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/r-heller/reflowR/blob/HEAD/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/CTTIR/reflowR/blob/main/DESCRIPTION)
 
-Heller R (2026). *reflowR: Themed Extensions for Workflowr Research
-Workflows*. R package version 0.1.0,
-<https://github.com/r-heller/reflowR>.
+Heller R (2026). *reflowR: Themed Extensions for 'workflowr' Research
+Workflows*. R package version 0.2.0, <https://github.com/CTTIR/reflowR>.
 
     @Manual{,
-      title = {reflowR: Themed Extensions for Workflowr Research Workflows},
-      author = {Raban Heller},
+      title = {reflowR: Themed Extensions for 'workflowr' Research Workflows},
+      author = {R. Heller},
       year = {2026},
-      note = {R package version 0.1.0},
-      url = {https://github.com/r-heller/reflowR},
+      note = {R package version 0.2.0},
+      url = {https://github.com/CTTIR/reflowR},
     }
