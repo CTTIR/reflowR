@@ -1,6 +1,6 @@
 Package: reflowR
 Title: Themed Extensions for 'workflowr' Research Workflows
-Version: 0.2.1
+Version: 0.3.0
 Authors@R:
     person("R.", "Heller", email = "raban.heller@uni-ulm.de",
            role = c("aut", "cre", "cph"))
