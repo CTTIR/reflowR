@@ -154,7 +154,18 @@ wf_compare_groups <- function(df, outcome, group, paired = FALSE,
       test <- if (paired) stats::wilcox.test(y ~ g, paired = TRUE) else stats::wilcox.test(y ~ g)
       test_name <- ifelse(paired, "Wilcoxon signed-rank", "Wilcoxon rank-sum")
     }}
-    es <- effectsize::effectsize(test)
+    # Effect sizes from the two samples themselves: effectsize::effectsize()
+    # cannot recover the data of a formula test that was run inside a function.
+    labels <- levels(droplevels(factor(g)))
+    first_values <- y[which(g == labels[[1L]])]
+    second_values <- y[which(g == labels[[2L]])]
+    first_values <- first_values[!is.na(first_values)]
+    second_values <- second_values[!is.na(second_values)]
+    es <- if (norm_ok) {{
+      effectsize::cohens_d(first_values, second_values, pooled_sd = FALSE)
+    }} else {{
+      effectsize::rank_biserial(first_values, second_values)
+    }}
   }} else {{
     if (norm_ok) {{
       test <- stats::aov(as.formula(paste(outcome, "~", group)), data = df)
@@ -462,13 +473,17 @@ wf_tbl_summary <- function(df, by = NULL, include = dplyr::everything(),
                            type = NULL, statistic = NULL,
                            label = NULL, missing = "ifany") {{
 
-  args <- list(data = df, include = include, missing = missing)
+  args <- list(data = df, missing = missing)
   if (!is.null(by)) args$by <- by
   if (!is.null(type)) args$type <- type
   if (!is.null(statistic)) args$statistic <- statistic
   if (!is.null(label)) args$label <- label
 
-  tbl <- do.call(gtsummary::tbl_summary, args) |>
+  # The selection is passed on unevaluated: a helper such as everything()
+  # only works inside the selecting function.
+  tbl <- rlang::inject(
+    gtsummary::tbl_summary(include = !!rlang::enquo(include), !!!args)
+  ) |>
     gtsummary::bold_labels()
 
   if (!is.null(by)) {{
@@ -524,10 +539,13 @@ wf_inline <- function(x, digits = 2, type = c("number", "p", "ci"),
       else if (x[1] < 0.01) sprintf("%.3f", x[1])
       else sprintf(paste0("%.", digits, "f"), x[1])
     }},
+    # c(estimate, lower, upper), or c(lower, upper) for the interval alone
     ci = {{
-      if (length(x) >= 2) {{
+      if (length(x) >= 3) {{
         sprintf(paste0("%.", digits, "f (95%% CI: %.", digits, "f, %.", digits, "f)"),
-                x[1], x[1], x[2])
+                x[1], x[2], x[3])
+      }} else if (length(x) == 2) {{
+        sprintf(paste0("95%% CI: %.", digits, "f, %.", digits, "f"), x[1], x[2])
       }} else sprintf(paste0("%.", digits, "f"), x[1])
     }}
   )
@@ -580,8 +598,9 @@ wf_forest_plot <- function(estimates, ci_lower, ci_upper, labels,
   p <- ggplot2::ggplot(df, ggplot2::aes(x = estimate, y = label)) +
     ggplot2::geom_vline(xintercept = null_value, linetype = "dashed",
                         color = wf_colors$grey) +
-    ggplot2::geom_errorbarh(ggplot2::aes(xmin = ci_lower, xmax = ci_upper),
-                            height = 0.2, color = wf_colors$primary, linewidth = 0.8) +
+    ggplot2::geom_errorbar(ggplot2::aes(xmin = ci_lower, xmax = ci_upper),
+                           orientation = "y", width = 0.2,
+                           color = wf_colors$primary, linewidth = 0.8) +
     ggplot2::geom_point(size = 3, color = wf_colors$primary, fill = wf_colors$primary_light,
                         shape = 21) +
     theme_wf() +
@@ -609,24 +628,39 @@ wf_km_plot <- function(survfit_obj, risk_table = TRUE, title = NULL,
 }}
 
 # ── ROC Curve ──
+# Each argument is a data frame with columns specificity and sensitivity.
+# Named arguments label the curves, e.g. wf_roc_plot(Logistic = roc1, Forest = roc2).
 wf_roc_plot <- function(..., title = "ROC Curve") {{
   roc_data <- list(...)
-  colors <- wf_palette[seq_along(roc_data)]
+  usable <- vapply(roc_data, function(rd) {{
+    inherits(rd, "data.frame") && all(c("specificity", "sensitivity") %in% names(rd))
+  }}, logical(1))
+  if (!all(usable)) {{
+    cli::cli_warn("Ignoring {{sum(!usable)}} input{{?s}} lacking specificity or sensitivity.")
+  }}
+  roc_data <- roc_data[usable]
+  curve_names <- names(roc_data)
+  if (is.null(curve_names)) curve_names <- rep("", length(roc_data))
+  unnamed <- !nzchar(curve_names)
+  curve_names[unnamed] <- paste("Curve", seq_along(roc_data))[unnamed]
+  curve_names <- make.unique(curve_names)
+  colors <- stats::setNames(rep_len(wf_palette, length(roc_data)), curve_names)
 
   p <- ggplot2::ggplot() +
     ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "dashed",
                          color = wf_colors$grey)
 
   for (i in seq_along(roc_data)) {{
-    rd <- roc_data[[i]]
-    if (inherits(rd, "data.frame") && all(c("specificity", "sensitivity") %in% names(rd))) {{
-      p <- p + ggplot2::geom_line(data = rd,
-        ggplot2::aes(x = 1 - specificity, y = sensitivity),
-        color = colors[i], linewidth = 1)
-    }}
+    rd <- as.data.frame(roc_data[[i]])
+    rd$curve <- factor(curve_names[i], levels = curve_names)
+    p <- p + ggplot2::geom_line(data = rd,
+      ggplot2::aes(x = 1 - specificity, y = sensitivity, color = curve),
+      linewidth = 1)
   }}
 
-  p + theme_wf() +
+  p + ggplot2::scale_color_manual(values = colors, name = NULL, drop = FALSE,
+                                  guide = if (length(roc_data) > 1) "legend" else "none") +
+    theme_wf() +
     ggplot2::labs(x = "1 - Specificity", y = "Sensitivity", title = title) +
     ggplot2::coord_equal()
 }}
@@ -663,8 +697,14 @@ wf_distributions <- function(df, vars = NULL, fill_var = NULL,
 
   plots <- lapply(vars, function(v) {{
     p <- ggplot2::ggplot(df, ggplot2::aes(.data[[v]]))
-    if (type %in% c("histogram", "both")) {{
+    if (type == "histogram") {{
       p <- p + ggplot2::geom_histogram(fill = wf_colors$primary, color = wf_colors$white,
+                                       alpha = 0.7, bins = 30)
+    }}
+    if (type == "both") {{
+      # Bars on the density scale, so that the curve drawn over them is visible.
+      p <- p + ggplot2::geom_histogram(ggplot2::aes(y = ggplot2::after_stat(density)),
+                                       fill = wf_colors$primary, color = wf_colors$white,
                                        alpha = 0.7, bins = 30)
     }}
     if (type %in% c("density", "both")) {{
@@ -710,7 +750,7 @@ wf_volcano_plot <- function(results, fc_col = "log2fc", p_col = "p_value",
                                         color = significance)) +
     ggplot2::geom_point(alpha = 0.6, size = 1.5) +
     ggplot2::scale_color_manual(values = c("Significant" = wf_colors$accent,
-                                           "NS" = wf_colors$grey)) +
+                                           "NS" = wf_colors$grey), name = NULL) +
     ggplot2::geom_hline(yintercept = -log10(p_threshold), linetype = "dashed",
                         color = wf_colors$grey) +
     ggplot2::geom_vline(xintercept = c(-fc_threshold, fc_threshold),
@@ -723,7 +763,7 @@ wf_volcano_plot <- function(results, fc_col = "log2fc", p_col = "p_value",
     p <- p + ggrepel::geom_text_repel(
       data = sig_df,
       ggplot2::aes(label = .data[[label_col]]),
-      size = 3, max.overlaps = 20
+      size = 3, max.overlaps = 20, show.legend = FALSE
     )
   }}
 
