@@ -7,6 +7,18 @@ doi: 10.5281/zenodo.21889956
 authors:
 - family-names: Heller
   given-names: R.
+- family-names: Hube
+  given-names: Philipp
+- family-names: Kasselmann
+  given-names: Nils
+- family-names: Ring
+  given-names: Matthias
+- family-names: Bauer
+  given-names: Andreas
+- family-names: Haupt
+  given-names: Julian
+- family-names: Mannes
+  given-names: Marco
 repository-code: https://github.com/CTTIR/reflowR
 url: https://cttir.github.io/reflowR/
 license: MIT
