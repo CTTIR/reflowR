@@ -5,7 +5,8 @@
   "description": "<p>reflowR extends the workflowr reproducible research framework with themed colour schemes, structured analysis pipeline templates and supporting utilities. It wraps project creation and adds the nine topic families of the CTTIR v5 design language as colour schemes (spectral, spatial, omics, clinical, methods, simulation, evidence, platform and brand), together with three depth presets for the analysis pipeline. Custom stylesheets, SVG icons, plotting theme functions and a report template are included so that a project looks consistent from the first commit. Projects generated with reflowR remain fully compatible with the standard workflowr commands. It is aimed at researchers who want a house style for reproducible analysis websites.</p>",
   "creators": [
     {
-      "name": "Heller, R."
+      "name": "Heller, R.",
+      "affiliation": "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin"
     },
     {
       "name": "Hube, Philipp"
