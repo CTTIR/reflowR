@@ -25,8 +25,8 @@ Useful links:
 Authors:
 \itemize{
   \item R. Heller \email{raban.heller@uni-ulm.de} (affiliation: Ulm University) [copyright holder]
-  \item Philipp Hube
   \item Nils Kasselmann
+  \item Philipp Hube
   \item Matthias Ring
   \item Andreas Bauer
   \item Julian Haupt

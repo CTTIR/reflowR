@@ -5,13 +5,10 @@ title: "reflowR: Themed Extensions for 'workflowr' Research Workflows"
 version: 0.3.0
 doi: 10.5281/zenodo.21889956
 authors:
-- family-names: Heller
-  given-names: R.
-  affiliation: "Ulm University"
-- family-names: Hube
-  given-names: Philipp
 - family-names: Kasselmann
   given-names: Nils
+- family-names: Hube
+  given-names: Philipp
 - family-names: Ring
   given-names: Matthias
 - family-names: Bauer
@@ -20,6 +17,9 @@ authors:
   given-names: Julian
 - family-names: Mannes
   given-names: Marco
+- family-names: Heller
+  given-names: R.
+  affiliation: "Ulm University"
 repository-code: https://github.com/CTTIR/reflowR
 url: https://cttir.github.io/reflowR/
 license: MIT
