@@ -13,11 +13,12 @@ experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](h
 
 ## CTTIR v5 families
 
-reflowR schemes are the nine topic families of the CTTIR v5 design
-language, the same set used by hexmakR artwork and the themakR
-documentation template. Every colour and font comes from
-`design_tokens.csv`, shipped with the package in `inst/cttir/`. Colour
-supports identity; text, headings and links always use neutral tokens.
+The colour schemes in reflowR correspond to the nine topic families of
+the CTTIR v5 design language. The same families are used for hexmakR
+artwork and the themakR documentation template. Every colour and font
+comes from `design_tokens.csv`, shipped with the package in
+`inst/cttir/`. Colour supports identity; text, headings and links always
+use neutral tokens.
 
 |  | Key | Label | Accent | Face, light | Face, dark |
 |----|----|----|----|----|----|
@@ -33,7 +34,7 @@ supports identity; text, headings and links always use neutral tokens.
 
 `brand` is the CTTIR default and the default of
 [`reflow_init()`](https://cttir.github.io/reflowR/reference/reflow_init.md).
-Pick the family that best describes the project:
+Select the family that best describes the project:
 
 | Context                                 | Family       |
 |-----------------------------------------|--------------|

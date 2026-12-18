@@ -104,12 +104,13 @@
 </div>
 <!-- cttir-vignette-logo: end -->
 <p>The strict profile fixes the project structure in deterministic
-templates. The research declaration chooses domain, data origin and
-study design independently. The same eleven stages remain visible in
-every project: protocol, import, validation, cleaning, descriptive
-analysis, primary analysis, diagnostics, sensitivity analysis,
-exploration, report and reproducibility. An inapplicable stage requires
-a reason. A stage name does not prescribe a statistical method.</p>
+templates. In the research declaration, the domain, origin of the data
+and study design are specified independently. The same eleven stages
+remain visible in every project: protocol, import, validation, cleaning,
+descriptive analysis, primary analysis, diagnostics, sensitivity
+analysis, exploration, report and reproducibility. An inapplicable stage
+requires a reason. A stage name does not prescribe a statistical
+method.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/reflowR" class="external-link">reflowR</a></span><span class="op">)</span></span>
 <span><span class="va">profile</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reflow_profile.html">reflow_profile</a></span><span class="op">(</span><span class="st">"clinical"</span>, <span class="st">"secondary"</span>, <span class="st">"observational"</span>, seed <span class="op">=</span> <span class="fl">104L</span><span class="op">)</span></span>
@@ -231,13 +232,13 @@ required. No package code is loaded by static inventory checking.</p>
 declaration. Both scientific objects contain bounded plain JSON values;
 cttiR, rather than reflowR’s structural validator, validates their study
 and recipe semantics. All composed stage and control files are
-immutable: <code>reviewed_files</code> overrides are refused. Changing a
-study requires a new reviewed declaration and compilation, not a hash
-waiver for an edited control. No arbitrary extra file list is accepted.
-The compiled runtime helper also embeds the expected study, recipe,
-runtime, profile and lock hashes. These identities are checked before
-writer preflight and again after rendering; replacing a runtime digest
-map cannot approve changed installed code.</p>
+immutable. Overrides through <code>reviewed_files</code> are refused.
+Changing a study requires a new reviewed declaration and compilation,
+not a hash waiver for an edited control. No arbitrary extra file list is
+accepted. The compiled runtime helper also embeds the expected study,
+recipe, runtime, profile and lock hashes. These identities are checked
+before writer preflight and again after rendering; replacing a runtime
+digest map cannot approve changed installed code.</p>
 <p>Canonical stage files can be structurally execution-ready when the
 installed runtime matches and access declarations are complete. They are
 not completed until current externally pinned execution receipts bind

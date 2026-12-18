@@ -18,7 +18,7 @@ experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](h
 colour schemes, structured analysis pipeline templates, and utility
 scripts for reproducible research. It wraps
 [`workflowr::wflow_start()`](https://workflowr.github.io/workflowr/reference/wflow_start.html)
-and layers on additional structure and theming.
+and adds project structure and theming.
 
 ## Installation
 
@@ -122,7 +122,7 @@ table helpers use `gtsummary >= 2.0.0` and require R \>= 4.2, while core
 reflowR supports R \>= 4.1. The initial scaffold supplies templates, not
 completed analyses.
 
-After reviewing your analysis, use standard workflowr commands:
+After reviewing the analysis, use the standard workflowr commands:
 
 ``` r
 

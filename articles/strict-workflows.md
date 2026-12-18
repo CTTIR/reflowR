@@ -3,12 +3,12 @@
 ![reflowR logo](figures/logo.svg)![reflowR logo](figures/logo-dark.svg)
 
 The strict profile fixes the project structure in deterministic
-templates. The research declaration chooses domain, data origin and
-study design independently. The same eleven stages remain visible in
-every project: protocol, import, validation, cleaning, descriptive
-analysis, primary analysis, diagnostics, sensitivity analysis,
-exploration, report and reproducibility. An inapplicable stage requires
-a reason. A stage name does not prescribe a statistical method.
+templates. In the research declaration, the domain, origin of the data
+and study design are specified independently. The same eleven stages
+remain visible in every project: protocol, import, validation, cleaning,
+descriptive analysis, primary analysis, diagnostics, sensitivity
+analysis, exploration, report and reproducibility. An inapplicable stage
+requires a reason. A stage name does not prescribe a statistical method.
 
 ``` r
 
@@ -150,13 +150,13 @@ The composition itself must be retained in the trusted external
 declaration. Both scientific objects contain bounded plain JSON values;
 cttiR, rather than reflowR’s structural validator, validates their study
 and recipe semantics. All composed stage and control files are
-immutable: `reviewed_files` overrides are refused. Changing a study
-requires a new reviewed declaration and compilation, not a hash waiver
-for an edited control. No arbitrary extra file list is accepted. The
-compiled runtime helper also embeds the expected study, recipe, runtime,
-profile and lock hashes. These identities are checked before writer
-preflight and again after rendering; replacing a runtime digest map
-cannot approve changed installed code.
+immutable. Overrides through `reviewed_files` are refused. Changing a
+study requires a new reviewed declaration and compilation, not a hash
+waiver for an edited control. No arbitrary extra file list is accepted.
+The compiled runtime helper also embeds the expected study, recipe,
+runtime, profile and lock hashes. These identities are checked before
+writer preflight and again after rendering; replacing a runtime digest
+map cannot approve changed installed code.
 
 Canonical stage files can be structurally execution-ready when the
 installed runtime matches and access declarations are complete. They are

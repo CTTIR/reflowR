@@ -111,8 +111,8 @@
 <p><strong>reflowR</strong> extends the <a href="https://workflowr.github.io/workflowr/" class="external-link">workflowr</a> package with
 themed colour schemes, structured analysis pipeline templates, and
 utility scripts for reproducible research. It wraps
-<code><a href="https://workflowr.github.io/workflowr/reference/wflow_start.html" class="external-link">workflowr::wflow_start()</a></code> and layers on additional structure
-and theming.</p>
+<code><a href="https://workflowr.github.io/workflowr/reference/wflow_start.html" class="external-link">workflowr::wflow_start()</a></code> and adds project structure and
+theming.</p>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -289,7 +289,8 @@ automatically. The optional table helpers use
 <code>gtsummary &gt;= 2.0.0</code> and require R &gt;= 4.2, while core
 reflowR supports R &gt;= 4.1. The initial scaffold supplies templates,
 not completed analyses.</p>
-<p>After reviewing your analysis, use standard workflowr commands:</p>
+<p>After reviewing the analysis, use the standard workflowr
+commands:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Render all Rmd files</span></span>
 <span><span class="fu">workflowr</span><span class="fu">::</span><span class="fu"><a href="https://workflowr.github.io/workflowr/reference/wflow_build.html" class="external-link">wflow_build</a></span><span class="op">(</span>project <span class="op">=</span> <span class="va">project</span><span class="op">)</span></span>
