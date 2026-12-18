@@ -49,11 +49,11 @@ knitr::opts_chunk$set(
 
 ## CTTIR v5 families
 
-reflowR schemes are the nine topic families of the CTTIR v5 design language,
-the same set used by hexmakR artwork and the themakR documentation template.
-Every colour and font comes from `design_tokens.csv`, shipped with the package
-in `inst/cttir/`. Colour supports identity; text, headings and links always
-use neutral tokens.
+The colour schemes in reflowR correspond to the nine topic families of the
+CTTIR v5 design language. The same families are used for hexmakR artwork and
+the themakR documentation template. Every colour and font comes from
+`design_tokens.csv`, shipped with the package in `inst/cttir/`. Colour
+supports identity; text, headings and links always use neutral tokens.
 
 ```{r swatches, echo = FALSE, eval = TRUE, message = FALSE, results = "asis"}
 library(reflowR)
@@ -71,7 +71,7 @@ cat('<table><thead><tr><th></th><th>Key</th><th>Label</th><th>Accent</th>',
     rows, '</tbody></table>', sep = "\n")
 ```
 
-`brand` is the CTTIR default and the default of `reflow_init()`. Pick the
+`brand` is the CTTIR default and the default of `reflow_init()`. Select the
 family that best describes the project:
 
 | Context | Family |
