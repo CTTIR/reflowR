@@ -2,6 +2,9 @@
 
 ![reflowR logo](figures/logo.svg)![reflowR logo](figures/logo-dark.svg)
 
+The Zenodo DOI `10.5281/zenodo.21889956` is reserved for `reflowR` and
+will resolve after publication.
+
 The strict profile fixes the project structure in deterministic
 templates. In the research declaration, the domain, origin of the data
 and study design are specified independently. The same eleven stages

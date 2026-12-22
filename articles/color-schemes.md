@@ -2,6 +2,9 @@
 
 ![reflowR logo](figures/logo.svg)![reflowR logo](figures/logo-dark.svg)
 
+The Zenodo DOI `10.5281/zenodo.21889956` is reserved for `reflowR` and
+will resolve after publication.
+
 [![R-CMD-check](https://github.com/CTTIR/reflowR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/CTTIR/reflowR/actions/workflows/R-CMD-check.yaml)
 [![pkgdown](https://github.com/CTTIR/reflowR/actions/workflows/pkgdown.yaml/badge.svg)](https://cttir.github.io/reflowR/)
 [![Codecov test
