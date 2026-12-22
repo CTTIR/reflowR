@@ -4,7 +4,7 @@ Version: 0.3.0
 Authors@R:
     person("R.", "Heller", email = "raban.heller@uni-ulm.de",
            role = c("aut", "cre", "cph"),
-      comment = c(affiliation = "Ulm University"))
+      comment = c(ORCID = "0000-0001-8006-9742", affiliation = "Ulm University"))
 Description: Extends the 'workflowr' package with themed colour schemes,
     structured analysis pipeline templates and utility scripts for
     reproducible research. Wraps wflow_start() from 'workflowr' and adds the
